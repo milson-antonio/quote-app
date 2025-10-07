@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+    <!-- Adiciona 'group' para controlar o botão filho no hover e usa flexbox para alinhar -->
+    <div th:if="${quote != null}" class="group mt-6 flex items-end gap-4">
+        <blockquote class="flex-1 border-l-4 border-primary/50 pl-4 italic text-slate-600 dark:text-slate-400">
+            <p th:text="${quote.quote}" class="text-lg text-left"></p>
+            <cite th:text="${quote.author}" class="mt-2 block text-right font-semibold not-italic pr-4"></cite>
+        </blockquote>
+        <!-- Botão de Salvar (ícone) -->
+        <button th:hx-post="@{/save}"
+                th:hx-vals='|{"quote": "${quote.quote}", "author": "${quote.author}"}|'
+                hx-target="#drawer .saved-quotes"
+                hx-swap="innerHTML" class="group relative flex-shrink-0 rounded-full p-2 text-primary hover:bg-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/50">
+            <span class="sr-only">Save this Quote</span>
+            <!-- Ícone de Bookmark com tamanho definido -->
+            <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M2 2a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v13.5a.5.5 0 0 1-.777.416L8 13.101l-5.223 2.815A.5.5 0 0 1 2 15.5V2zm2-1a1 1 0 0 0-1 1v12.566l4.723-2.482a.5.5 0 0 1 .554 0L13 14.566V2a1 1 0 0 0-1-1H4z"/>
+            </svg>
+            <!-- Tooltip -->
+            <div class="absolute top-full left-1/2 z-10 mt-2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <div class="whitespace-nowrap rounded-md bg-slate-800 px-2 py-1 text-xs font-semibold text-white dark:bg-slate-700">
+                    Save this Quote
+                </div>
+                <!-- Seta do Tooltip -->
+                <div class="absolute bottom-full left-1/2 -translate-x-1/2 w-0 h-0 border-x-4 border-x-transparent border-b-4 border-b-slate-800 dark:border-b-slate-700"></div>
+            </div>
+        </button>
+    </div>
+</body>
+</html>
